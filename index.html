@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./style/index.css" />
+    <!-- fontawesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>js practice</title>
+  </head>
+  <body class="d-flex flex-column align-items-center bg-secondary-subtle">
+    <!-- start air condition -->
+
+    <div
+      class="col-12 d-flex flex-column align-items-center justify-content-center"
+    >
+      <h1>air-condition remote task</h1>
+      <div
+        class="air col-6 d-flex justify-content-center align-items-center pt-4 mb-4"
+      >
+        <div
+          class="col-10 col-md-5 bg-white col-lg-3 rounded-4 d-flex flex-column align-items-center pt-3 mb-5"
+          style="height: 400px"
+        >
+          <div class="col-10 rounded-1" style="background-color: #81bacf7c">
+            <div
+              class="col-12 d-flex justify-content-between p-1"
+              style="height: 25px"
+            >
+              <div
+                class="col-4 d-flex align-items-center justify-content-center"
+              >
+                <i
+                  class="fa-regular fa-snowflake text-secondary pe-1"
+                  style="font-size: 11px"
+                ></i>
+                <p class="mb-0 text-secondary" style="font-size: 11px">Cool</p>
+              </div>
+              <div
+                class="col-4 d-flex align-items-center justify-content-center"
+              >
+                <i
+                  class="fa-solid fa-fire pe-1"
+                  style="font-size: 11px; color: rgba(128, 128, 128, 0.411)"
+                ></i>
+                <p
+                  class="mb-0"
+                  style="font-size: 11px; color: rgba(128, 128, 128, 0.411)"
+                >
+                  Heat
+                </p>
+              </div>
+              <div
+                class="col-4 d-flex align-items-center justify-content-center"
+              >
+                <i
+                  class="fa-solid fa-fan pe-1"
+                  style="font-size: 11px; color: rgba(128, 128, 128, 0.411)"
+                ></i>
+                <p
+                  class="mb-0"
+                  style="font-size: 11px; color: rgba(128, 128, 128, 0.411)"
+                >
+                  Fan
+                </p>
+              </div>
+            </div>
+            <div
+              class="col-12 d-flex justify-content-center border-dark border-bottom"
+            >
+              <h1 class="text-dark" style="font-size: 70px">
+                20<span class="fw-normal" style="font-size: 30px"
+                  ><sup style="font-size: 15px">°</sup>c</span
+                >
+              </h1>
+            </div>
+            <div class="d-flex">
+              <div
+                class="col-8 d-flex align-items-center justify-content-center fan-shape border-dark border-end pt-1 pb-2"
+              >
+                <div class="triangle-left"></div>
+                <div class="rectangle mx-1"></div>
+                <div class="rectangle"></div>
+              </div>
+              <div
+                class="col-4 d-flex align-items-center justify-content-center pt-1 pb-2"
+              >
+                <i class="fa-solid fa-clock-rotate-left text-secondary"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="p-4">
+              <a
+                class="power btn rounded-circle d-flex justify-content-center align-items-center"
+                onclick="toggle()"
+              >
+                <i class="fa-solid fa-power-off text-danger"></i>
+              </a>
+            </div>
+            <div
+              class="col-12 d-flex justify-content-center align-items-center position-relative"
+            >
+              <div
+                class="main col-6 rounded-circle d-flex justify-content-center align-items-center position-relative"
+                style="height: 120px; width: 120px"
+              >
+                <a
+                  class="mood btn rounded-circle d-flex justify-content-center align-items-center text-decoration-none bg-white text-dark fw-bold"
+                  style="width: 60px; height: 60px; font-size: 12px"
+                  onclick="changeMood()"
+                >
+                  Mood
+                </a>
+                <a
+                  class="btn text-decoration-none text-dark fw-bold position-absolute d-flex justify-content-center align-items-center"
+                  style="width: 65px; height: 20px; top: 8px"
+                  onclick="tempIncrease()"
+                >
+                  +
+                </a>
+                <a
+                  class="btn text-decoration-none text-dark fw-bold position-absolute d-flex justify-content-center align-items-center"
+                  style="width: 65px; height: 20px; bottom: 8px"
+                  onclick="tempDecrease()"
+                >
+                  -
+                </a>
+                <a
+                  class="btn text-decoration-none text-dark fw-bold position-absolute d-flex justify-content-center align-items-center"
+                  style="width: 20px; height: 55px; bottom: 35px; left: 5px"
+                  onclick="speedUp()"
+                >
+                  <i class="fa-solid fa-fan"></i>
+                </a>
+                <a
+                  class="btn text-decoration-none text-dark fw-bold position-absolute d-flex justify-content-center align-items-center"
+                  style="width: 20px; height: 55px; bottom: 35px; right: 5px"
+                >
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end air condition -->
+
+    <!-- start (switch case) task -->
+    <h1>switch-case task</h1>
+    <div class="container col-12 mb-5">
+      <button class="btn btn-danger" onclick="switchTask()">switch case</button>
+    </div>
+    <!-- end (switch case) task -->
+
+    <h1 class="text-center">JavaScript Practice Exercises (12 Examples with Values)</h1>
+    <div class="container col-12 mb-5">
+      <!-- start problem 1 -->
+      <button class="btn btn-danger" onclick="makeOrder()">coffee</button>
+      <!-- end problem 1 -->
+
+      <!-- start problem 2 -->
+      <button class="btn btn-info" onclick="calcFare()">Taxi</button>
+      <!-- end problem 2 -->
+
+      <!-- start problem 3 -->
+      <button class="btn btn-primary" onclick="calcMembership()">
+        Membership
+      </button>
+      <!-- end problem 3 -->
+
+      <!-- start problem 4 -->
+      <button class="btn btn-success" onclick="checkOut()">checkout</button>
+      <!-- end problem 4 -->
+
+      <!-- start problem 5 -->
+      <button class="btn btn-dark" onclick="calcBill()">Electricity</button>
+      <!-- end problem 5 -->
+
+      <!-- start problem 6 -->
+      <button class="btn btn-secondary" onclick="calcGrade()">Grader</button>
+      <!-- end problem 6 -->
+    </div>
+    <div class="container col-12 mb-5" style="direction: rtl">
+      <!-- start problem 1 -->
+      <button class="btn btn-outline-danger" onclick="rechargeBalance()">
+        add balance
+      </button>
+      <!-- end problem 1 -->
+
+      <!-- start problem 2 -->
+      <button class="btn btn-outline-info" onclick="calcFuelCost()">
+        Fuel
+      </button>
+      <!-- end problem 2 -->
+
+      <!-- start problem 3 -->
+      <button class="btn btn-outline-primary" onclick="calcAmount()">
+        Currency
+      </button>
+      <!-- end problem 3 -->
+
+      <!-- start problem 4 -->
+      <button class="btn btn-outline-success" onclick="calcparking()">
+        parking
+      </button>
+      <!-- end problem 4 -->
+
+      <!-- start problem 5 -->
+      <button class="btn btn-outline-dark" onclick="bookAtickt()">
+        cinema
+      </button>
+      <!-- end problem 5 -->
+
+      <!-- start problem 6 -->
+      <button class="btn btn-outline-secondary" onclick="calcEachAmount()">
+        Restaurant
+      </button>
+      <!-- end problem 6 -->
+    </div>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
